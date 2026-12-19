@@ -1,0 +1,139 @@
+:root {
+  --blue: #0b0bc5;
+  --yellow: #ffd432;
+  --ink: #181b2d;
+  --muted: #60647b;
+  --paper: #fff;
+  --line: #e0e2eb;
+  --bg: #f4f5f9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-image: radial-gradient(#d4d7e4 0.7px, transparent 0.7px);
+  background-size: 20px 20px;
+}
+.page {
+  width: min(100% - 32px, 480px);
+  margin: 0 auto;
+  padding: 28px 0 24px;
+}
+.hero {
+  background: var(--blue);
+  color: white;
+  overflow: hidden;
+  position: relative;
+  border-radius: 16px 16px 0 0;
+}
+.brand { width: 100%; height: auto; display: block; }
+.hero-copy { padding: 4px 24px 25px; }
+.eyebrow {
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .68rem;
+  margin: 0 0 6px;
+}
+.hero .eyebrow { color: var(--yellow); }
+h1 { font-size: clamp(1.75rem, 5.5vw, 2.3rem); margin: 0; line-height: 1.1; letter-spacing: -.045em; }
+.intro { margin: 10px 0 0; line-height: 1.5; color: #f0efff; font-size: .96rem; }
+.booking {
+  background: var(--yellow);
+  padding: 22px 24px 24px;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 5px 16px #202b6c12;
+}
+.booking h2 { font-size: clamp(1.65rem, 6vw, 2.2rem); letter-spacing: -.065em; margin: 0; line-height: 1.05; }
+.booking p:not(.eyebrow) { margin: 8px 0 18px; font-size: .91rem; line-height: 1.45; }
+a { text-decoration: none; color: inherit; }
+.reserve {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--blue);
+  color: white;
+  padding: 14px 16px;
+  font-weight: 750;
+  font-size: .98rem;
+  border-radius: 8px;
+  transition: background .16s, transform .16s;
+}
+.reserve:hover { background: #060688; transform: translateY(-2px); }
+.arrow { font-size: 1.15rem; font-weight: 700; flex-shrink: 0; }
+.contact, .social-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-height: 64px;
+  transition: background .16s, border-color .16s, transform .16s;
+}
+.contact { margin-top: 15px; border-color: #b7e1c7; }
+.contact:hover, .social-link:hover { border-color: var(--blue); background: #f8f8ff; transform: translateY(-2px); }
+.link-copy { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.link-copy strong { font-size: .96rem; line-height: 1.2; }
+.link-copy small { color: var(--muted); font-size: .77rem; line-height: 1.2; overflow-wrap: anywhere; }
+.contact .arrow, .social-link .arrow { color: var(--blue); }
+.social { margin-top: 21px; display: grid; gap: 8px; }
+.social h2 { font-size: .79rem; color: var(--muted); letter-spacing: .075em; text-transform: uppercase; margin: 0 0 2px; }
+.social-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; position: relative; overflow: hidden;
+  color: white; border-radius: 8px; font-weight: 800; font-size: 1.35rem;
+  line-height: 1;
+}
+.wa { background: #25d366; font-size: 1.35rem; }
+.phone-mark { border: 2px solid #fff; border-radius: 50%; width: 29px; height: 29px; display: grid; place-items: center; font-size: 19px; line-height: 1; }
+.tt { background: #16161b; font-size: 2rem; text-shadow: -1.5px -1px #25f4ee, 1.5px 1px #fe2c55; }
+.ig { background: linear-gradient(145deg, #7a35af, #bd226a 58%, #e48236); }
+.camera { width: 20px; height: 20px; border: 2px solid white; border-radius: 6px; position: relative; }
+.camera::before { content: ""; position: absolute; border: 2px solid white; width: 7px; height: 7px; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.camera::after { content: ""; width: 3px; height: 3px; background: white; position: absolute; right: 2px; top: 2px; border-radius: 50%; }
+.yt { background: #ff0033; }
+.play { width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid white; margin-left: 2px; }
+.fb { background: #0866ff; font-family: Arial, sans-serif; font-size: 1.8rem; }
+a:focus-visible { outline: 3px solid #1d57df; outline-offset: 3px; }
+footer { text-align: center; padding-top: 22px; color: var(--muted); font-size: .75rem; }
+.dot { background: var(--yellow); width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+@media (max-width: 360px) {
+  .page { width: calc(100% - 20px); padding-top: 10px; }
+  .hero-copy, .booking { padding-left: 17px; padding-right: 17px; }
+  .contact, .social-link { padding-left: 10px; padding-right: 10px; gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Si no hay conexión, el pictograma local sigue visible. */
+.icon-fallback { display: grid; place-items: center; width: 100%; height: 100%; }
+.network-logo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; padding: 3px; border-radius: 8px;
+  background: #fff; opacity: 0;
+}
+.network-logo.loaded { opacity: 1; }
+
+/* Rebote corto de la oferta: se repite tres veces y después se detiene. */
+.booking {
+  position: relative;
+  transform-origin: 50% 50%;
+  animation: offer-bounce 5s ease-in-out 3;
+}
+@keyframes offer-bounce {
+  0%, 20%, 100% { transform: translateY(0) scale(1); }
+  6% { transform: translateY(-7px) scale(1.012); }
+  11% { transform: translateY(0) scale(1); }
+  15% { transform: translateY(-3px) scale(1.006); }
+}
+.booking:hover, .booking:focus-within { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .booking { animation: none; }
+}
